@@ -1,0 +1,21 @@
+{
+    "nominal": "nominal",
+    "jec_syst_Total_down": "jec_syst_Total_down",
+    "jec_syst_Total_up": "jec_syst_Total_up",
+    "jer_syst_down": "jer_syst_down",
+    "jer_syst_up": "jer_syst_up",
+    "jer_AK8_syst_down": "jer_AK8_syst_down",
+    "jer_AK8_syst_up": "jer_AK8_syst_up",
+    "jec_AK8_syst_Total_down": "jec_AK8_syst_Total_down",
+    "jec_AK8_syst_Total_up": "jec_AK8_syst_Total_up",
+    "ScaleEB_Zee_down": "ScaleEB_Zee_down",
+    "ScaleEB_Zee_up": "ScaleEB_Zee_up",
+    "ScaleEE_Zee_down": "ScaleEE_Zee_down",
+    "ScaleEE_Zee_up": "ScaleEE_Zee_up",
+    "ScaleEB_Zmmg_down": "ScaleEB_Zmmg_down",
+    "ScaleEB_Zmmg_up": "ScaleEB_Zmmg_up",
+    "ScaleEE_Zmmg_down": "ScaleEE_Zmmg_down",
+    "ScaleEE_Zmmg_up": "ScaleEE_Zmmg_up",
+    "Smearing_down": "Smearing_down",
+    "Smearing_up": "Smearing_up"
+}
