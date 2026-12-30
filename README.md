@@ -15,6 +15,7 @@ voms-proxy-init --voms cms --valid 24:00
 unset PYTHONPATH PYTHONHOME
 export WORK="/eos/home-${USER:0:1}/$USER/WWyy/run3_wwgg_dec29"
 export XDG_CACHE_HOME="$WORK/cache" PIP_CACHE_DIR="$WORK/cache/pip" TMPDIR="$WORK/tmp"
+export CONDA_PKGS_DIRS="$WORK/cache/conda"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p "$WORK" "$TMPDIR" "$PIP_CACHE_DIR"
 cd "$WORK"
@@ -22,7 +23,8 @@ git clone --single-branch --branch wwgg-run3-20261229 https://github.com/heathen
 cd HiggsDNA
 git rev-parse HEAD
 conda create -y -p "$WORK/env" python=3.12 pip
-conda activate "$WORK/env"
+export PATH="$WORK/env/bin:$PATH"
+python --version
 python -m pip install -e .
 python -m pip check
 python -m unittest discover -s tests -v

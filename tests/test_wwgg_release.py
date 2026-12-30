@@ -1,3 +1,5 @@
+import gzip
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +11,17 @@ from higgs_dna.tools.wwgg_corrections import options, veto_flags, apply_b_veto
 
 
 class TestWWgg(unittest.TestCase):
+    def test_btag_download_location(self):
+        from higgs_dna.tools.wwgg_b_veto import load_b_config
+        expected = Path("repo/higgs_dna/systematics/JSONs/bTagSF/2024_Summer24/btagging.json.gz")
+        node = dict(nodetype="category", input="working_point", content=[dict(key="T", value=0.4648)])
+        doc = dict(corrections=[dict(name="UParTAK4_wp_values", data=node)])
+        with patch.object(Path, "is_file", autospec=True, side_effect=lambda p: p == expected), patch.object(
+                Path, "read_bytes", return_value=gzip.compress(json.dumps(doc).encode())):
+            cfg = load_b_config("repo")
+        self.assertEqual(Path(cfg["payload"]), expected)
+        self.assertEqual(cfg["threshold"], 0.4648)
+
     def test_matrix(self):
         for era in [*EARLY, "2024"]:
             for kind in ["data", "mc"]:

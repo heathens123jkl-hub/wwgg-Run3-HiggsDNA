@@ -8,7 +8,10 @@ import numpy as np
 
 
 def load_b_config(repo):
-    payload=Path(repo)/'higgs_dna/systematics/JSONs/POG/BTV/2024_Summer24/btagging.json.gz'
+    root = Path(repo) / 'higgs_dna/systematics/JSONs'
+    payload = root / 'bTagSF/2024_Summer24/btagging.json.gz'
+    if not payload.is_file():
+        payload = root / 'POG/BTV/2024_Summer24/btagging.json.gz'
     if not payload.is_file():
         payload=Path(__file__).parent/'BTV_2024_Summer24_btagging.json.gz'
     content=json.loads(gzip.decompress(payload.read_bytes()))
